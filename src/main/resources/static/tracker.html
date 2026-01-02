@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Habit Tracker - Monthly View</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/tracker-style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-check-circle-fill"></i> Habit Tracker
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/tracker.html">Monthly</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/weekly.html">Weekly</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quote Section -->
+    <div class="container-fluid mt-3">
+        <div class="quote-section">
+            <div class="quote-card">
+                <i class="bi bi-quote quote-icon"></i>
+                <p id="quoteText" class="quote-text">Loading quote...</p>
+                <p id="quoteAuthor" class="quote-author">- Author</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-4">
+        <div class="tracker-container">
+            <!-- Header Section -->
+            <div class="tracker-header">
+                <h1 class="tracker-title">HABIT TRACKER</h1>
+
+                <div class="month-selector">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="previousMonth()">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <h2 class="month-label">MONTH: <span id="currentMonth">JANUARY</span></h2>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="nextMonth()">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Habit Tracking Grid -->
+            <div class="tracker-grid-wrapper">
+                <table class="tracker-grid">
+                    <thead>
+                        <tr>
+                            <th class="habit-column">HABIT</th>
+                            <th class="day-header" data-day="1">1</th>
+                            <th class="day-header" data-day="2">2</th>
+                            <th class="day-header" data-day="3">3</th>
+                            <th class="day-header" data-day="4">4</th>
+                            <th class="day-header" data-day="5">5</th>
+                            <th class="day-header" data-day="6">6</th>
+                            <th class="day-header" data-day="7">7</th>
+                            <th class="day-header" data-day="8">8</th>
+                            <th class="day-header" data-day="9">9</th>
+                            <th class="day-header" data-day="10">10</th>
+                            <th class="day-header" data-day="11">11</th>
+                            <th class="day-header" data-day="12">12</th>
+                            <th class="day-header" data-day="13">13</th>
+                            <th class="day-header" data-day="14">14</th>
+                            <th class="day-header" data-day="15">15</th>
+                            <th class="day-header" data-day="16">16</th>
+                            <th class="day-header" data-day="17">17</th>
+                            <th class="day-header" data-day="18">18</th>
+                            <th class="day-header" data-day="19">19</th>
+                            <th class="day-header" data-day="20">20</th>
+                            <th class="day-header" data-day="21">21</th>
+                            <th class="day-header" data-day="22">22</th>
+                            <th class="day-header" data-day="23">23</th>
+                            <th class="day-header" data-day="24">24</th>
+                            <th class="day-header" data-day="25">25</th>
+                            <th class="day-header" data-day="26">26</th>
+                            <th class="day-header" data-day="27">27</th>
+                            <th class="day-header" data-day="28">28</th>
+                            <th class="day-header" data-day="29">29</th>
+                            <th class="day-header" data-day="30">30</th>
+                            <th class="day-header" data-day="31">31</th>
+                        </tr>
+                    </thead>
+                    <tbody id="habitRows">
+                        <!-- Habit rows will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add Habit Button -->
+            <div class="add-habit-section">
+                <button class="btn btn-primary" onclick="showAddHabitModal()">
+                    <i class="bi bi-plus-circle"></i> Add New Habit
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="tracker-footer">
+                <p class="watermark">THE MILLENNIAL GRIND</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal fade" id="addHabitModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Habit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addHabitForm" onsubmit="return false;">
+                        <div class="mb-3">
+                            <label for="habitName" class="form-label">Habit Name *</label>
+                            <input type="text" class="form-control" id="habitName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="habitDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="habitDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addHabit(event)">Add Habit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/quotes.js"></script>
+    <script src="/js/tracker.js"></script>
+    <script>
+        console.log('Scripts loaded');
+        console.log('Bootstrap available:', typeof bootstrap !== 'undefined');
+
+        // Load quote on page load with auto-rotation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded');
+            console.log('showAddHabitModal function exists:', typeof showAddHabitModal === 'function');
+            console.log('addHabit function exists:', typeof addHabit === 'function');
+            startQuoteRotation('monthly');
+        });
+
+        // Additional check when window fully loads
+        window.addEventListener('load', function() {
+            console.log('Window fully loaded');
+            console.log('Add Habit button exists:', document.querySelector('.add-habit-section button') !== null);
+            console.log('Modal exists:', document.getElementById('addHabitModal') !== null);
+        });
+    </script>
+</body>
+</html>
+

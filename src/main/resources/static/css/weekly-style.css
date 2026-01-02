@@ -1,0 +1,1015 @@
+/* Weekly Habit Tracker - Elegant & Balanced Design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f0eb;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Quote Section - Same Width as Tracker */
+.quote-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 40px;
+}
+
+.quote-card {
+    background: white;
+    padding: 30px 60px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+}
+
+.quote-icon {
+    font-size: 42px;
+    color: #e0e0e0;
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+    line-height: 1;
+    opacity: 0.6;
+}
+
+.quote-text {
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin: 10px 0;
+    max-width: 900px;
+    letter-spacing: 0.3px;
+}
+
+.quote-author {
+    font-size: 15px;
+    font-weight: 500;
+    color: #888;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Weekly Tracker Container - Compact & Organized */
+.weekly-tracker-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 32px 40px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Header - Balanced Size */
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #000;
+}
+
+.tracker-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #000;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Week Navigation - Horizontally Aligned */
+.week-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d0d0d0;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.nav-btn:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+.nav-btn i {
+    font-size: 14px;
+    color: #333;
+}
+
+.week-range {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    min-width: 200px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.today-btn {
+    padding: 9px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.today-btn:hover {
+    background: #0056b3;
+}
+
+/* Habit Table - Compact & Clean */
+.habit-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 24px;
+}
+
+.habit-table thead th {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fafafa;
+    vertical-align: middle;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.col-habit {
+    text-align: left !important;
+    padding-left: 0 !important;
+    width: 320px;
+}
+
+.col-day {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+}
+
+.col-reward {
+    width: 160px;
+    text-align: left !important;
+    padding-left: 16px !important;
+}
+
+/* Habit Row - Compact & Vertically Centered */
+.habit-row {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s ease;
+    height: 70px;
+}
+
+.habit-row:hover {
+    background: #fafafa;
+}
+
+.habit-row td {
+    vertical-align: middle;
+    padding: 10px;
+}
+
+/* Habit Cell - Flexbox for Perfect Alignment */
+.habit-cell {
+    padding: 10px 0 !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Percentage Bar - Compact & Elegant */
+.habit-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 0 24px 24px 0;
+    min-width: 260px;
+    max-width: 280px;
+    height: 48px;
+}
+
+.habit-bar.orange {
+    background: linear-gradient(135deg, #ff9500 0%, #ff7b00 100%);
+}
+
+.habit-bar.blue {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.habit-bar.green {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+.habit-bar.purple {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.habit-bar.gray {
+    background: #d1d5db;
+}
+
+.habit-percentage {
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    min-width: 48px;
+    text-align: left;
+    line-height: 1;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.habit-bar.gray .habit-percentage,
+.habit-bar.gray .habit-name-text {
+    color: #6b7280;
+}
+
+.habit-name-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    line-height: 1;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+/* Day Circle - Perfectly Centered */
+.day-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.day-circle.empty {
+    border: 2px solid #d8d8d8;
+    background: white;
+    color: #999;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.day-circle.empty:hover {
+    border-color: #999;
+    background: #f9f9f9;
+    transform: scale(1.05);
+}
+
+.day-circle.completed {
+    background: #4caf50;
+    border: none;
+}
+
+.day-circle.completed:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+.day-circle.completed::before {
+    content: '✓';
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Reward Cell - Aligned with Row */
+.reward-cell {
+    padding: 10px 14px !important;
+    vertical-align: middle;
+}
+
+.reward-input {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #666;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.reward-input::placeholder {
+    color: #bbb;
+    font-style: italic;
+}
+
+.reward-input:hover {
+    background: #f5f5f5;
+    border-color: #e8e8e8;
+}
+
+.reward-input:focus {
+    outline: none;
+    border-color: #007bff;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+/* Add Habit Button - Compact & Aligned */
+.add-habit-btn {
+    padding: 10px 24px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    height: 42px;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica', Arial, sans-serif;
+}
+
+.add-habit-btn:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+}
+
+.add-habit-btn i {
+    font-size: 16px;
+}
+
+/* Delete Button - Positioned Correctly */
+.delete-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.habit-row:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Celebration Animation */
+.celebration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotateZ(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotateZ(720deg);
+        opacity: 0;
+    }
+}
+
+.celebration-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 50px;
+    border-radius: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    animation: celebrate 2s ease-in-out forwards;
+    text-align: center;
+}
+
+@keyframes celebrate {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+        opacity: 1;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-2deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design - Mobile, Tablet & Browser Friendly */
+
+/* Tablet Landscape (1024px - 1399px) */
+@media (max-width: 1400px) and (min-width: 1024px) {
+    .weekly-tracker-container {
+        margin: 20px;
+        padding: 28px 32px;
+    }
+
+    .quote-container {
+        margin: 20px;
+    }
+
+    .quote-card {
+        padding: 28px 50px;
+    }
+
+    .col-habit {
+        width: 280px;
+    }
+
+    .habit-bar {
+        min-width: 240px;
+        max-width: 260px;
+    }
+}
+
+/* Tablet Portrait (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .weekly-tracker-container,
+    .quote-container {
+        margin: 15px;
+        padding: 25px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .tracker-title {
+        font-size: 22px;
+    }
+
+    .week-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .quote-card {
+        padding: 25px 45px;
+        min-height: 110px;
+    }
+
+    .quote-text {
+        font-size: 20px;
+    }
+
+    .habit-table {
+        font-size: 13px;
+    }
+
+    .col-habit {
+        width: 240px;
+    }
+
+    .habit-bar {
+        min-width: 220px;
+        max-width: 230px;
+        padding: 9px 18px;
+        height: 44px;
+    }
+
+    .habit-percentage {
+        font-size: 16px;
+    }
+
+    .habit-name-text {
+        font-size: 14px;
+    }
+
+    .day-circle {
+        width: 46px;
+        height: 46px;
+    }
+
+    .col-day {
+        width: 70px;
+        min-width: 70px;
+    }
+
+    .col-reward {
+        width: 140px;
+    }
+}
+
+/* Mobile Landscape & Small Tablet (576px - 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .quote-container,
+    .weekly-tracker-container {
+        margin: 12px;
+        padding: 20px;
+    }
+
+    .quote-card {
+        padding: 25px 35px;
+        min-height: 100px;
+    }
+
+    .quote-icon {
+        font-size: 36px;
+    }
+
+    .quote-text {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    .quote-author {
+        font-size: 13px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    .tracker-title {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .week-navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .week-range {
+        min-width: 180px;
+        font-size: 14px;
+    }
+
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+        touch-action: manipulation;
+    }
+
+    .today-btn {
+        height: 36px;
+        padding: 8px 18px;
+        font-size: 13px;
+        touch-action: manipulation;
+    }
+
+    .habit-table {
+        font-size: 12px;
+    }
+
+    .habit-table thead th {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .col-habit {
+        width: 200px;
+    }
+
+    .habit-bar {
+        min-width: 180px;
+        max-width: 190px;
+        padding: 8px 14px;
+        height: 40px;
+        gap: 10px;
+    }
+
+    .habit-percentage {
+        font-size: 15px;
+        min-width: 42px;
+    }
+
+    .habit-name-text {
+        font-size: 13px;
+    }
+
+    .day-circle {
+        width: 42px;
+        height: 42px;
+        touch-action: manipulation;
+    }
+
+    .day-circle.completed::before {
+        font-size: 20px;
+    }
+
+    .day-circle.empty {
+        font-size: 14px;
+    }
+
+    .col-day {
+        width: 60px;
+        min-width: 60px;
+    }
+
+    .habit-row {
+        height: 60px;
+    }
+
+    .col-reward {
+        width: 120px;
+    }
+
+    .reward-input {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .add-habit-btn {
+        font-size: 14px;
+        padding: 9px 20px;
+        height: 40px;
+        touch-action: manipulation;
+    }
+
+    .delete-btn {
+        opacity: 1;
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+}
+
+/* Mobile Portrait (320px - 575px) */
+@media (max-width: 575px) {
+    body {
+        font-size: 14px;
+    }
+
+    .quote-container,
+    .weekly-tracker-container {
+        margin: 10px 8px;
+        padding: 16px 12px;
+    }
+
+    .quote-card {
+        padding: 20px 25px;
+        min-height: 90px;
+    }
+
+    .quote-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+    .quote-text {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .quote-author {
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .tracker-title {
+        font-size: 18px;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+
+    .week-navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .week-range {
+        min-width: 160px;
+        font-size: 13px;
+        order: -1;
+        width: 100%;
+    }
+
+    .nav-btn {
+        width: 34px;
+        height: 34px;
+        touch-action: manipulation;
+    }
+
+    .nav-btn i {
+        font-size: 13px;
+    }
+
+    .today-btn {
+        height: 34px;
+        padding: 7px 16px;
+        font-size: 12px;
+        touch-action: manipulation;
+    }
+
+    /* Make table horizontally scrollable on small screens */
+    .habit-table {
+        font-size: 11px;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    .habit-table thead,
+    .habit-table tbody {
+        display: table;
+        width: 100%;
+    }
+
+    .habit-table thead th {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .col-habit {
+        width: 160px;
+        position: sticky;
+        left: 0;
+        background: #fafafa;
+        z-index: 10;
+    }
+
+    .habit-cell {
+        background: white;
+    }
+
+    .habit-bar {
+        min-width: 140px;
+        max-width: 150px;
+        padding: 7px 12px;
+        height: 36px;
+        gap: 8px;
+        border-radius: 0 18px 18px 0;
+    }
+
+    .habit-percentage {
+        font-size: 14px;
+        min-width: 38px;
+    }
+
+    .habit-name-text {
+        font-size: 12px;
+    }
+
+    .day-circle {
+        width: 38px;
+        height: 38px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .day-circle.completed::before {
+        font-size: 18px;
+    }
+
+    .day-circle.empty {
+        font-size: 13px;
+        border-width: 2px;
+    }
+
+    .day-circle:active {
+        transform: scale(0.95);
+    }
+
+    .col-day {
+        width: 50px;
+        min-width: 50px;
+    }
+
+    .habit-row {
+        height: 55px;
+    }
+
+    .habit-row td {
+        padding: 8px 6px;
+    }
+
+    .col-reward {
+        width: 100px;
+    }
+
+    .reward-cell {
+        padding: 8px 8px !important;
+    }
+
+    .reward-input {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    .add-habit-btn {
+        font-size: 13px;
+        padding: 8px 18px;
+        height: 38px;
+        width: 100%;
+        justify-content: center;
+        touch-action: manipulation;
+    }
+
+    .add-habit-btn i {
+        font-size: 15px;
+    }
+
+    .delete-btn {
+        opacity: 1;
+        font-size: 9px;
+        padding: 4px 6px;
+        right: 8px;
+    }
+
+    /* Make modals mobile-friendly */
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-content {
+        border-radius: 8px;
+    }
+
+    .modal-body {
+        padding: 20px 15px;
+    }
+
+    .form-control,
+    .form-label {
+        font-size: 14px;
+    }
+}
+
+/* Extra Small Devices (< 375px) */
+@media (max-width: 374px) {
+    .quote-text {
+        font-size: 14px;
+    }
+
+    .tracker-title {
+        font-size: 16px;
+    }
+
+    .habit-bar {
+        min-width: 120px;
+        max-width: 130px;
+        padding: 6px 10px;
+        height: 34px;
+    }
+
+    .habit-percentage {
+        font-size: 13px;
+        min-width: 35px;
+    }
+
+    .habit-name-text {
+        font-size: 11px;
+    }
+
+    .day-circle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .day-circle.completed::before {
+        font-size: 16px;
+    }
+
+    .col-day {
+        width: 45px;
+        min-width: 45px;
+    }
+
+    .col-habit {
+        width: 140px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .day-circle,
+    .nav-btn,
+    .today-btn,
+    .add-habit-btn,
+    .delete-btn {
+        /* Increase touch target size */
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .day-circle:active {
+        transform: scale(0.92);
+        transition: transform 0.1s;
+    }
+
+    .nav-btn:active,
+    .today-btn:active,
+    .add-habit-btn:active {
+        transform: scale(0.96);
+        transition: transform 0.1s;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .add-habit-btn,
+    .delete-btn,
+    .nav-btn,
+    .today-btn {
+        display: none !important;
+    }
+
+    .weekly-tracker-container,
+    .quote-container {
+        margin: 0;
+        padding: 20px;
+        box-shadow: none;
+    }
+
+    .quote-card {
+        border: 1px solid #ddd;
+    }
+
+    body {
+        background: white;
+    }
+}
+

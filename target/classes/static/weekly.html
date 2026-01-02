@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Habit Tracker - Weekly View</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/weekly-style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/tracker.html">
+                <i class="bi bi-check-circle-fill"></i> Habit Tracker
+            </a>
+            <div class="ms-auto">
+                <ul class="navbar-nav flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tracker.html">Monthly</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="nav-link active" href="/weekly.html">Weekly</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quote Section -->
+    <div class="quote-container">
+        <div class="quote-card">
+            <div class="quote-icon">"</div>
+            <p id="quoteText" class="quote-text">The journey of a thousand miles begins with a single step.</p>
+            <p id="quoteAuthor" class="quote-author">- Lao Tzu</p>
+        </div>
+    </div>
+
+    <!-- Weekly Tracker Container -->
+    <div class="weekly-tracker-container">
+        <!-- Header -->
+        <div class="tracker-header">
+            <h1 class="tracker-title">WEEKLY HABIT TRACKER</h1>
+            <div class="week-navigation">
+                <button class="nav-btn" onclick="previousWeek()">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span class="week-range" id="weekRange">Dec 28 - Jan 3, 2025</span>
+                <button class="nav-btn" onclick="nextWeek()">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="today-btn" onclick="goToCurrentWeek()">Today</button>
+            </div>
+        </div>
+
+        <!-- Habit Table -->
+        <table class="habit-table">
+            <thead>
+                <tr>
+                    <th class="col-habit">Habit</th>
+                    <th class="col-day">S</th>
+                    <th class="col-day">M</th>
+                    <th class="col-day">T</th>
+                    <th class="col-day">W</th>
+                    <th class="col-day">T</th>
+                    <th class="col-day">F</th>
+                    <th class="col-day">S</th>
+                    <th class="col-reward">Reward</th>
+                </tr>
+            </thead>
+            <tbody id="habitTableBody">
+                <!-- Habits will be dynamically inserted here -->
+            </tbody>
+        </table>
+
+        <!-- Add Habit Button -->
+        <button class="add-habit-btn" onclick="showAddHabitModal()">
+            <i class="bi bi-plus-circle"></i> Add New Habit
+        </button>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal fade" id="addHabitModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Habit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addHabitForm" onsubmit="return false;">
+                        <div class="mb-3">
+                            <label for="habitName" class="form-label">Habit Name *</label>
+                            <input type="text" class="form-control" id="habitName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="habitTime" class="form-label">Time (Optional)</label>
+                            <input type="time" class="form-control" id="habitTime">
+                        </div>
+                        <div class="mb-3">
+                            <label for="habitReward" class="form-label">Reward (Optional)</label>
+                            <input type="text" class="form-control" id="habitReward" placeholder="e.g., Ice cream, 30 min gaming">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addHabit()">Add Habit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/quotes.js"></script>
+    <script src="/js/weekly.js"></script>
+</body>
+</html>
+

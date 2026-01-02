@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Check - Habit Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .health-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .health-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .status-badge {
+            font-size: 1.5rem;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .status-UP {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-DOWN {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-UNKNOWN {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .last-check {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .auto-refresh-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="health-container">
+        <div class="health-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="bi bi-heart-pulse"></i> Health Check Dashboard</h1>
+                <button class="refresh-btn" onclick="refreshHealth()">
+                    <i class="bi bi-arrow-clockwise" id="refreshIcon"></i> Refresh
+                </button>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 text-center mb-4">
+                    <h3>Application Status</h3>
+                    <span class="status-badge" id="statusBadge">CHECKING...</span>
+                    <p class="last-check mt-3" id="lastCheck">Last checked: Never</p>
+                </div>
+            </div>
+
+            <div class="row" id="metricsContainer">
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <div class="metric-label">Memory Usage</div>
+                        <div class="metric-value" id="memoryUsage">Loading...</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <div class="metric-label">Uptime</div>
+                        <div class="metric-value" id="uptime">Loading...</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <div class="metric-label">Database Status</div>
+                        <div class="metric-value" id="dbStatus">Loading...</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="metric-card">
+                        <div class="metric-label">Last Scheduled Check</div>
+                        <div class="metric-value" id="lastScheduled">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auto-refresh-info">
+                <i class="bi bi-info-circle"></i>
+                <strong>Auto Health Check:</strong> The backend automatically checks health every 2 minutes.
+                This page auto-refreshes every 30 seconds.
+            </div>
+        </div>
+
+        <div class="health-card">
+            <h3><i class="bi bi-gear"></i> System Information</h3>
+            <div class="row" id="systemInfo">
+                <div class="col-md-12">
+                    <p class="text-muted">Loading system information...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="/tracker.html" class="btn btn-outline-light">← Back to Tracker</a>
+        </div>
+    </div>
+
+    <script>
+        let autoRefreshInterval;
+
+        // Load health check on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkHealth();
+            startAutoRefresh();
+        });
+
+        // Start auto-refresh every 30 seconds
+        function startAutoRefresh() {
+            autoRefreshInterval = setInterval(() => {
+                checkHealth();
+            }, 30000); // 30 seconds
+        }
+
+        // Stop auto-refresh
+        function stopAutoRefresh() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        }
+
+        // Refresh health manually
+        async function refreshHealth() {
+            const refreshIcon = document.getElementById('refreshIcon');
+            refreshIcon.classList.add('loading');
+            await checkHealth();
+            refreshIcon.classList.remove('loading');
+        }
+
+        // Check application health
+        async function checkHealth() {
+            try {
+                // Get detailed health information
+                const response = await fetch('/api/health/detailed');
+                const data = await response.json();
+
+                // Update status badge
+                const statusBadge = document.getElementById('statusBadge');
+                const status = data.status || 'UNKNOWN';
+                statusBadge.textContent = status;
+                statusBadge.className = `status-badge status-${status}`;
+
+                // Update last check time
+                const lastCheck = document.getElementById('lastCheck');
+                lastCheck.textContent = `Last checked: ${new Date(data.timestamp).toLocaleString()}`;
+
+                // Update metrics
+                if (data.details) {
+                    document.getElementById('memoryUsage').textContent = data.details.memory || 'N/A';
+                    document.getElementById('uptime').textContent = data.details.uptime || 'N/A';
+                }
+
+                // Update database status
+                document.getElementById('dbStatus').innerHTML =
+                    '<i class="bi bi-check-circle text-success"></i> Connected';
+
+                // Update last scheduled check
+                document.getElementById('lastScheduled').textContent =
+                    data.lastScheduledCheck ? new Date(data.lastScheduledCheck).toLocaleString() : 'Not yet run';
+
+                // Update system information
+                if (data.systemInfo) {
+                    const systemInfoHTML = `
+                        <div class="col-md-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Java Version</div>
+                                <div class="metric-value" style="font-size: 1.2rem;">${data.systemInfo.javaVersion}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Operating System</div>
+                                <div class="metric-value" style="font-size: 1.2rem;">${data.systemInfo.osName}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Processors</div>
+                                <div class="metric-value" style="font-size: 1.2rem;">${data.systemInfo.processors} cores</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="metric-card">
+                                <div class="metric-label">Max Memory</div>
+                                <div class="metric-value" style="font-size: 1.2rem;">${data.systemInfo.maxMemory}</div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('systemInfo').innerHTML = systemInfoHTML;
+                }
+
+            } catch (error) {
+                console.error('Error checking health:', error);
+                document.getElementById('statusBadge').textContent = 'ERROR';
+                document.getElementById('statusBadge').className = 'status-badge status-DOWN';
+                document.getElementById('lastCheck').textContent = 'Error checking health';
+            }
+        }
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', stopAutoRefresh);
+    </script>
+</body>
+</html>
+

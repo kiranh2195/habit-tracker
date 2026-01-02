@@ -1,0 +1,287 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Quote Card Styles */
+.quote-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.quote-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.quote-text {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.quote-author {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Habit Card Styles */
+.habit-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 15px;
+}
+
+.habit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.habit-badge {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+}
+
+/* Daily Habit Tracking Styles */
+.habit-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.habit-item:hover {
+    border-color: #667eea;
+    background-color: #f8f9ff;
+}
+
+.habit-item.completed {
+    background-color: #d4edda;
+    border-color: #28a745;
+}
+
+.habit-checkbox {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.habit-info {
+    flex-grow: 1;
+}
+
+.habit-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.habit-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Calendar Styles */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 10px;
+}
+
+.calendar-day:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-day-header {
+    font-weight: bold;
+    background-color: #667eea;
+    color: white;
+    border-color: #667eea;
+    cursor: default;
+}
+
+.calendar-day-header:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.calendar-day-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.calendar-day-percentage {
+    font-size: 0.9rem;
+}
+
+.calendar-day.empty {
+    background-color: #f8f9fa;
+    border-style: dashed;
+    cursor: default;
+}
+
+.calendar-day.empty:hover {
+    transform: none;
+}
+
+/* Completion Color Coding */
+.completion-poor {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+}
+
+.completion-fair {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+}
+
+.completion-good {
+    background-color: #d1ecf1;
+    border-color: #17a2b8;
+}
+
+.completion-excellent {
+    background-color: #d4edda;
+    border-color: #28a745;
+}
+
+/* Streak Styles */
+.streak-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+    background-color: #f8f9ff;
+    border-radius: 4px;
+}
+
+.streak-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.streak-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* Chart Containers */
+canvas {
+    max-height: 400px;
+}
+
+/* Heatmap Styles */
+.heatmap-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15px, 1fr));
+    gap: 3px;
+    padding: 20px;
+}
+
+.heatmap-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.2);
+}
+
+.heatmap-0 {
+    background-color: #ebedf0;
+}
+
+.heatmap-1 {
+    background-color: #c6e48b;
+}
+
+.heatmap-2 {
+    background-color: #7bc96f;
+}
+
+.heatmap-3 {
+    background-color: #239a3b;
+}
+
+.heatmap-4 {
+    background-color: #196127;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 5px;
+    }
+
+    .calendar-day-number {
+        font-size: 1rem;
+    }
+
+    .calendar-day-percentage {
+        font-size: 0.8rem;
+    }
+
+    .quote-text {
+        font-size: 1rem;
+    }
+
+    .habit-name {
+        font-size: 1rem;
+    }
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #65408b 100%);
+}
+
+/* Card Shadows */
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 10px;
+}
+
+/* Loading Spinner */
+.spinner-border {
+    color: #667eea;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+

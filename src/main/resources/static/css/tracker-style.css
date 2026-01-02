@@ -1,0 +1,753 @@
+/* Tracker Style - Minimalist Habit Tracker UI */
+
+body {
+    background-color: #f5e6e0;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+
+/* Quote Section */
+.quote-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.quote-card {
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    border-left: 4px solid #667eea;
+}
+
+.quote-icon {
+    font-size: 24px;
+    color: #667eea;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+.quote-text {
+    font-size: 15px;
+    font-style: italic;
+    color: #4a5568;
+    margin: 10px 0;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+.quote-author {
+    font-size: 13px;
+    color: #718096;
+    font-weight: 500;
+    margin: 12px 0 0 0;
+    letter-spacing: 0.5px;
+}
+
+.tracker-container {
+    background-color: #ffffff;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Header Section */
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.tracker-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 0;
+    color: #000;
+}
+
+
+/* Month Selector */
+.month-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.month-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #000;
+    min-width: 200px;
+    text-align: center;
+}
+
+#currentMonth {
+    font-weight: 700;
+}
+
+/* Tracker Grid */
+.tracker-grid-wrapper {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.tracker-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tracker-grid th,
+.tracker-grid td {
+    border: 1px solid #ddd;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 11px;
+}
+
+.habit-column {
+    width: 150px;
+    text-align: left !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background-color: #f8f8f8;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+}
+
+.day-header {
+    width: 35px;
+    font-weight: 600;
+    background-color: #f8f8f8;
+    font-size: 10px;
+}
+
+.habit-row {
+    transition: background-color 0.2s;
+}
+
+.habit-row:hover {
+    background-color: #f9f9f9;
+}
+
+.habit-name-cell {
+    text-align: left !important;
+    font-weight: 500;
+    padding-left: 15px;
+    background-color: #fff;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.habit-name {
+    flex: 1;
+}
+
+.habit-percentage {
+    font-size: 12px;
+    font-weight: 600;
+    color: #667eea;
+    padding: 4px 10px;
+    background: #f0f0ff;
+    border-radius: 12px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.habit-actions {
+    display: none;
+    gap: 5px;
+}
+
+.habit-row:hover .habit-actions {
+    display: flex;
+}
+
+.day-cell {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+}
+
+.day-cell:hover {
+    background-color: #e8f4f8;
+}
+
+.day-cell.completed {
+    background-color: #e8f5e9;
+}
+
+.day-cell.completed::before {
+    content: '✓';
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e7d32;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.day-cell.inactive {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+/* Empty row for adding habits */
+.empty-row td {
+    height: 50px;
+    border: 1px dashed #e0e0e0;
+}
+
+/* Add Habit Section */
+.add-habit-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+/* Footer */
+.tracker-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.watermark {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #999;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .tracker-container {
+        padding: 20px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .tracker-title {
+        font-size: 24px;
+    }
+}
+
+/* Responsive Design - Mobile, Tablet & Browser Friendly */
+
+/* Tablet Landscape (1024px - 1399px) */
+@media (max-width: 1400px) and (min-width: 1024px) {
+    .tracker-container {
+        padding: 25px 30px;
+        margin: 15px;
+    }
+
+    .quote-section {
+        padding: 0 30px;
+    }
+}
+
+/* Tablet Portrait (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .tracker-container {
+        padding: 20px 25px;
+        margin: 12px;
+    }
+
+    .quote-section {
+        padding: 0 25px;
+    }
+
+    .quote-card {
+        padding: 25px 40px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .tracker-title {
+        font-size: 24px;
+    }
+
+    .month-selector {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .day-header,
+    .day-cell {
+        width: 28px;
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+    .habit-column {
+        width: 140px;
+        font-size: 13px;
+    }
+
+    .add-habit-section {
+        text-align: center;
+    }
+}
+
+/* Mobile Landscape & Small Tablet (576px - 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .container-fluid {
+        padding: 0;
+    }
+
+    .tracker-container {
+        padding: 18px 20px;
+        margin: 10px;
+    }
+
+    .quote-section {
+        padding: 0 20px;
+    }
+
+    .quote-card {
+        padding: 22px 35px;
+    }
+
+    .quote-text {
+        font-size: 16px;
+    }
+
+    .quote-author {
+        font-size: 13px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+
+    .tracker-title {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .month-selector {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .month-label {
+        font-size: 16px;
+    }
+
+    /* Make table scrollable horizontally */
+    .tracker-grid-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tracker-grid {
+        font-size: 11px;
+        min-width: 700px;
+    }
+
+    .day-header,
+    .day-cell {
+        width: 24px;
+        padding: 6px 3px;
+        font-size: 10px;
+    }
+
+    .habit-column {
+        width: 120px;
+        font-size: 12px;
+        position: sticky;
+        left: 0;
+        background: #fafafa;
+        z-index: 10;
+    }
+
+    .habit-name-cell {
+        background: white;
+    }
+
+    .add-habit-section {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .add-habit-section .btn {
+        font-size: 14px;
+        padding: 10px 24px;
+        touch-action: manipulation;
+    }
+
+    .tracker-footer {
+        margin-top: 20px;
+    }
+}
+
+/* Mobile Portrait (320px - 575px) */
+@media (max-width: 575px) {
+    body {
+        font-size: 14px;
+    }
+
+    .container-fluid {
+        padding: 0;
+    }
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .tracker-container {
+        padding: 15px 12px;
+        margin: 8px;
+        border-radius: 6px;
+    }
+
+    .quote-section {
+        padding: 0 12px;
+    }
+
+    .quote-card {
+        padding: 20px 25px;
+        border-radius: 6px;
+    }
+
+    .quote-icon {
+        font-size: 28px;
+    }
+
+    .quote-text {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .quote-author {
+        font-size: 12px;
+    }
+
+    .tracker-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+
+    .tracker-title {
+        font-size: 18px;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+
+    .month-selector {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .month-selector .btn {
+        width: 36px;
+        height: 36px;
+        padding: 8px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .month-selector .btn:active {
+        transform: scale(0.95);
+    }
+
+    .month-label {
+        font-size: 15px;
+        order: -1;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Horizontal scroll for month grid */
+    .tracker-grid-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -12px;
+        padding: 0 12px;
+    }
+
+    .tracker-grid {
+        font-size: 10px;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .tracker-grid thead th {
+        padding: 8px 2px;
+        font-size: 10px;
+    }
+
+    .day-header {
+        width: 20px;
+        padding: 6px 2px;
+        font-size: 9px;
+    }
+
+    .day-cell {
+        width: 20px;
+        padding: 4px 2px;
+        font-size: 16px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .day-cell:active {
+        transform: scale(0.9);
+        transition: transform 0.1s;
+    }
+
+    .habit-column {
+        width: 100px;
+        font-size: 11px;
+        padding: 8px 6px;
+        position: sticky;
+        left: 0;
+        background: #fafafa;
+        z-index: 10;
+        box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+    }
+
+    .habit-name-cell {
+        background: white;
+        position: sticky;
+        left: 0;
+        z-index: 10;
+    }
+
+    .habit-row {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .add-habit-section {
+        text-align: center;
+        margin-top: 18px;
+    }
+
+    .add-habit-section .btn {
+        font-size: 13px;
+        padding: 9px 20px;
+        width: 100%;
+        max-width: 300px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .add-habit-section .btn:active {
+        transform: scale(0.98);
+    }
+
+    .tracker-footer {
+        margin-top: 16px;
+    }
+
+    .watermark {
+        font-size: 9px;
+    }
+
+    /* Modal improvements for mobile */
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-content {
+        border-radius: 8px;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 15px;
+    }
+
+    .modal-title {
+        font-size: 16px;
+    }
+
+    .form-control,
+    .form-label {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 16px;
+        touch-action: manipulation;
+    }
+}
+
+/* Extra Small Devices (< 375px) */
+@media (max-width: 374px) {
+    .tracker-title {
+        font-size: 16px;
+    }
+
+    .month-label {
+        font-size: 14px;
+    }
+
+    .quote-text {
+        font-size: 13px;
+    }
+
+    .tracker-grid {
+        min-width: 600px;
+        font-size: 9px;
+    }
+
+    .day-header {
+        width: 18px;
+        font-size: 8px;
+    }
+
+    .day-cell {
+        width: 18px;
+        font-size: 14px;
+    }
+
+    .habit-column {
+        width: 90px;
+        font-size: 10px;
+    }
+}
+
+/* Landscape orientation optimizations for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .quote-section {
+        display: none;
+    }
+
+    .tracker-header {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    .tracker-title {
+        font-size: 16px;
+    }
+
+    .month-selector {
+        flex-direction: row;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .day-cell,
+    .btn,
+    .month-selector .btn {
+        /* Increase touch target size */
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .day-cell {
+        cursor: pointer;
+    }
+
+    /* Remove hover effects on touch devices */
+    .day-cell:hover {
+        background-color: inherit;
+    }
+
+    .day-cell:active {
+        background-color: #e8f4f8;
+        transform: scale(0.95);
+        transition: all 0.1s;
+    }
+
+    .btn:active {
+        transform: scale(0.96);
+        transition: transform 0.1s;
+    }
+}
+
+@media (max-width: 768px) {
+    .tracker-container {
+        padding: 15px;
+    }
+
+    .tracker-title {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+
+    .day-header,
+    .day-cell {
+        width: 30px;
+        padding: 8px 4px;
+    }
+
+    .habit-column {
+        width: 100px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: #fff;
+    }
+
+    .navbar,
+    .add-habit-section,
+    .month-selector button,
+    .habit-actions,
+    .quote-section {
+        display: none !important;
+    }
+
+    .tracker-container {
+        box-shadow: none;
+        padding: 20px;
+    }
+
+    .day-cell.completed {
+        background-color: #e8f5e9 !important;
+    }
+
+    .day-cell.completed::before {
+        content: '✓';
+        color: #2e7d32 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
